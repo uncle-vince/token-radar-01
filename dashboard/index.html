@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="blip" aria-hidden="true"></span>
+    <div>
+      <h1>Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what a launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model-strip" id="modelStrip"></section>
+
+<nav class="controls" aria-label="Board controls">
+  <div class="tabs" role="tablist">
+    <button id="tabBoard" class="tab active" type="button">Pre-token board</button>
+    <button id="tabPeers" class="tab" type="button">Tokened comparables</button>
+  </div>
+  <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+  <label>Chain <select id="chainSel"><option value="">All chains</option></select></label>
+  <label>Category <select id="catSel"><option value="">All categories</option></select></label>
+  <label>Implied value <select id="bandSel">
+    <option value="">All bands</option>
+    <option value="b1">Over $1B</option>
+    <option value="b2">$250M – $1B</option>
+    <option value="b3">$50M – $250M</option>
+    <option value="b4">Under $50M</option>
+  </select></label>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <span class="count" id="rowCount"></span>
+</nav>
+
+<main>
+  <div class="table-wrap">
+    <table id="board">
+      <thead id="boardHead"></thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+  </div>
+  <p class="hint">Click a row for the full picture: figures, the model's arithmetic for that protocol, and its farm plan. Click a column heading to sort.</p>
+</main>
+
+<div id="detail" class="detail hidden" role="dialog" aria-modal="false"></div>
+
+<footer>
+  <p><strong>How the value is derived.</strong> Nothing here is a hand-kept list. For every category, the snapshot's own tokened protocols reveal a market-cap-per-TVL multiple (the median, shrunk toward the global median when a category has few peers). A pre-token protocol's implied value is its TVL times its category multiple, adjusted for its 7-day TVL momentum, for how long it has run with no token, and for chain breadth. Protocols are described as recording no token, because the snapshot is DefiLlama's record, not proof. Implied value is this board's own claim about a hypothetical launch; it is not a prediction that a token will be issued.</p>
+  <p class="foot-note">Data: sealed DefiLlama snapshot in the competition kit. Page renders fully offline.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
